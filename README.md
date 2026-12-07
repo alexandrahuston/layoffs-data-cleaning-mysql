@@ -1,12 +1,15 @@
-# Global Layoffs Data Cleaning | MySQL
+# Global Layoffs Data Cleaning & Exploratory Analysis | MySQL
 
 ## Project Overview
 
-This project focuses on cleaning a dataset containing company layoffs using MySQL. The dataset includes information such as company names, industries, locations, layoff counts, percentages, dates, funding, and company stages.
+This project focuses on cleaning and exploring a dataset containing company layoffs using MySQL. The dataset includes information such as company names, industries, locations, layoff counts, percentages, dates, funding, and company stages.
 
-I followed along with Alex The Analyst's MySQL data cleaning project and used the exercise to practice applying SQL techniques to a real-world dataset.
+I followed along with Alex The Analyst's MySQL data cleaning and exploratory analysis projects and used the exercises to practice applying SQL techniques to a real-world dataset.
 
-The goal was to identify duplicate records, correct inconsistencies, investigate missing information, and prepare a cleaner dataset for further analysis.
+The project is divided into two phases:
+
+1. **Data Cleaning:** Identifying duplicate records, correcting inconsistencies, investigating missing information, and preparing the dataset.
+2. **Exploratory Data Analysis:** Using SQL queries to explore layoffs across companies, industries, countries, company stages, and time periods.
 
 ## Tools Used
 
@@ -51,33 +54,69 @@ I divided the cleaning process into four main steps.
 - Removed the temporary `row_num` column after duplicate removal.
 - Reviewed the resulting dataset to verify the cleaning process.
 
+## Exploratory Data Analysis (EDA)
+
+After completing the data cleaning process, I used the cleaned dataset to explore layoff patterns and compare totals across different categories.
+
+### 1. Overall Layoff Statistics
+
+- Queried the maximum values for total layoffs and percentage laid off.
+- Identified companies that laid off 100% of their workforce and ordered them by funds raised.
+- Compared companies by their total number of layoffs.
+
+### 2. Time-Based Analysis
+
+- Identified the earliest and latest dates in the dataset.
+- Compared total layoffs by year.
+- Examined monthly layoffs, both by calendar month across all years and by individual year-month periods.
+
+### 3. Industry, Country, and Company Stage Analysis
+
+- Compared total layoffs across industries.
+- Compared total layoffs across countries.
+- Examined layoffs by company stage.
+- Explored company layoff percentages as an additional comparison.
+
+### 4. Rolling Total Layoffs
+
+- Grouped layoffs by year and month.
+- Used a CTE to organize monthly layoff totals.
+- Applied `SUM()` as a window function to calculate a running total of layoffs over time.
+
+### 5. Company Rankings by Year
+
+- Grouped total layoffs by company and year.
+- Used a CTE to organize the company-year totals.
+- Applied `DENSE_RANK()` with `PARTITION BY` to rank companies within each year.
+- Retrieved the top five ranked companies for each year.
+
 ## SQL Concepts Practiced
 
 | SQL Concept | Application |
 |---|---|
-| Window Functions | Identifying duplicate records with `ROW_NUMBER()` |
-| CTEs | Organizing intermediate query results |
-| Joins | Filling missing industry values |
+| Window Functions | Identifying duplicates with `ROW_NUMBER()`, calculating rolling totals, and ranking companies |
+| CTEs | Organizing intermediate query results for cleaning and analysis |
+| Joins | Investigating and filling missing industry values |
 | String Functions | Cleaning and standardizing text |
 | Pattern Matching | Finding inconsistent values with `LIKE` |
+| Aggregate Functions | Calculating totals, minimums, and maximums |
+| GROUP BY | Summarizing layoffs by company, year, industry, country, and stage |
+| Date Functions | Converting text dates and extracting years |
 | UPDATE | Correcting existing records |
 | NULL Handling | Investigating and handling missing values |
-| Date Functions | Converting text dates into proper date values |
+| DENSE_RANK() | Ranking companies by yearly layoff totals |
 | ALTER TABLE | Modifying column data types and removing temporary columns |
 
 ## Project Files
 
-- `sql/01_data_cleaning.sql` – SQL queries used throughout the cleaning process.
+- `sql/01_data_cleaning.sql` – SQL queries used throughout the data cleaning process.
+- `sql/02_exploratory_data_analysis.sql` – SQL queries used to explore the cleaned dataset.
 - `data/README.md` – Dataset source and import information.
-
-## Next Steps
-
-This project is the first part of a larger SQL analysis exercise.
-
-The next phase will use the cleaned dataset to perform exploratory data analysis (EDA), looking for patterns and trends in company layoffs across industries, countries, and time periods.
 
 ## What I Learned
 
 This project helped me understand that data cleaning involves more than just removing duplicates and fixing formatting. It also requires investigating the data, deciding which values can be corrected, and recognizing when missing information should be left alone rather than making assumptions.
 
-It was also my first opportunity to work through a complete data cleaning process in MySQL, from creating staging tables to preparing a dataset for analysis.
+Through the exploratory analysis phase, I practiced using aggregate functions, grouping, CTEs, and window functions to investigate patterns in a dataset. I also gained experience organizing queries to calculate rolling totals and rank companies within individual years.
+
+Overall, this project gave me practice working through two important stages of data analysis: preparing a dataset and then using SQL to explore the information it contains.
